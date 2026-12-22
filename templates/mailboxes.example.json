@@ -1,0 +1,11 @@
+{
+  "mailboxes": [
+    {"label": "personal", "type": "imap", "host": "imap.gmail.com", "user": "you@gmail.com",
+     "password_env": "RECEIPTS_GMAIL_PASSWORD"},
+    {"label": "icloud", "type": "imap", "host": "imap.mail.me.com", "user": "you@icloud.com",
+     "password_env": "RECEIPTS_ICLOUD_PASSWORD", "folders": ["INBOX", "Archive"]},
+    {"label": "work", "type": "graph", "tenant": "organizations"},
+    {"label": "phone-photos", "type": "folder", "path": "~/Downloads/trip-receipts"}
+  ],
+  "extra_senders": ["myairline.example"]
+}

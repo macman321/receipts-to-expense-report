@@ -1,0 +1,8 @@
+{
+  "air":    {"label": "Air Fare",              "code": "TRAVEL-AIR"},
+  "lodging":{"label": "Lodging",               "code": "TRAVEL-LODGING"},
+  "ground": {"label": "Ground Transportation", "code": "TRAVEL-GROUND"},
+  "meals":  {"label": "Meals",                 "code": "MEALS"},
+  "misc":   {"label": "Misc Travel",           "code": "TRAVEL-MISC"},
+  "gifts":  {"label": "Client Gifts",          "code": "GIFTS"}
+}

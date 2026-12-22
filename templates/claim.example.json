@@ -1,0 +1,14 @@
+{
+  "title": "Example Corp. client visit, Springfield, May 4-6",
+  "date": "2026-05-08",
+  "currency": "USD",
+  "traveler": "Alex Example",
+  "lines": [
+    {"date": "2026-05-04", "category": "air", "merchant": "Example Airlines", "description": "Round trip ORD-SPI, final ticket total", "amount": 312.40, "ref": "TKT-0000001", "file": "receipts/airline-ticket.pdf"},
+    {"date": "2026-05-04", "category": "ground", "merchant": "Example Rides", "description": "Airport to hotel", "amount": 38.75, "ref": "RIDE-0001", "file": "receipts/ride-1.pdf"},
+    {"date": "2026-05-04", "category": "meals", "merchant": "Sample Diner", "description": "Dinner (traveler only)", "amount": 27.10, "ref": "RCPT-0002", "file": "receipts/dinner.jpg"},
+    {"date": "2026-05-06", "category": "lodging", "merchant": "Sample Hotel", "description": "2 nights room + room tax (folio, food split out)", "amount": 289.00, "ref": "FOLIO-0003", "file": "receipts/hotel-folio.pdf"},
+    {"date": "2026-05-06", "category": "meals", "merchant": "Sample Hotel", "description": "Breakfast charged to room (from folio)", "amount": 14.50, "ref": "FOLIO-0003", "file": "receipts/hotel-folio.pdf"},
+    {"date": "2026-05-06", "category": "ground", "merchant": "Sample Airport Parking", "description": "Parking, 3 days", "amount": 54.00, "ref": "PARK-0004", "file": "receipts/parking.jpg"}
+  ]
+}

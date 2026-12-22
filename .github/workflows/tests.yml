@@ -1,0 +1,41 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.11", "3.13"]
+        yaml: ["built-in"]
+        include:
+          - python: "3.13"
+            yaml: "pyyaml"
+    name: python ${{ matrix.python }} (${{ matrix.yaml }} YAML)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install pytest
+        run: python -m pip install --quiet pytest
+      - name: Install PyYAML
+        if: matrix.yaml == 'pyyaml'
+        run: python -m pip install --quiet pyyaml
+      - name: Compile
+        run: python -m py_compile scripts/*.py
+      - name: Tests
+        run: python -m pytest -q
+      - name: Demo (three sample mailboxes, no accounts)
+        run: |
+          python scripts/find_receipts.py --mailboxes examples/mailboxes.demo.yaml \
+            --start 2026-05-04 --end 2026-05-06 --out "$RUNNER_TEMP/demo"
+          python scripts/build_claim.py templates/claim.example.json \
+            --categories templates/categories.example.json --out "$RUNNER_TEMP/claim" --no-file-check

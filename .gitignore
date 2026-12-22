@@ -1,0 +1,11 @@
+.env
+*.env
+receipts/
+out/
+__pycache__/
+.receipts-graph.json
+!templates/*.env
+.pytest_cache/
+.DS_Store
+*.pyc
+.receipts-graph-*.json

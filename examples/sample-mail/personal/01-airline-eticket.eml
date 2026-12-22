@@ -1,0 +1,54 @@
+Message-ID: <air-0001@example-air.example>
+Date: Sat, 28 Mar 2026 09:12:00 -0500
+From: Example Airlines <tickets@example-air.example>
+To: Alex Example <alex@example.com>
+Subject: Your e-ticket receipt: ORD-SPI, May 4
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3220697951961927472=="
+
+--===============3220697951961927472==
+Content-Type: multipart/alternative;
+ boundary="===============0823576404204984315=="
+
+--===============0823576404204984315==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+This is a sample email. View it as HTML.
+
+--===============0823576404204984315==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body style=3D'font-family:sans-serif'><h2>Example Airlines e-ticket re=
+ceipt</h2><p>Sample data for receipts-to-expense-report. Not a real receipt.<=
+/p><table><tr><td>Ticket</td><td style=3D'text-align:right'>TKT-0000001</td><=
+/tr><tr><td>Base fare</td><td style=3D'text-align:right'>268.37</td></tr><tr>=
+<td>Taxes and fees</td><td style=3D'text-align:right'>44.03</td></tr></table>=
+<p><b>Total: $312.40</b></p></body></html>
+
+--===============0823576404204984315==--
+
+--===============3220697951961927472==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="eticket-TKT-0000001.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2Jq
+CjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2Jq
+CjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIg
+NzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4g
+Pj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAyMjMgPj4Kc3RyZWFtCkJUIC9GMSAxMiBU
+ZiAxNCBUTCA1MCA3NTAgVGQgKEVYQU1QTEUgQUlSTElORVMgLSBFLVRJQ0tFVCBSRUNFSVBUIChT
+QU1QTEUgREFUQSkpIFRqIFQqIChQYXNzZW5nZXI6IEFMRVggRVhBTVBMRSkgVGogVCogKFRpY2tl
+dCBUS1QtMDAwMDAwMSkgVGogVCogKE9SRC1TUEkgMDQgTUFZIDIwMjYgLyBTUEktT1JEIDA2IE1B
+WSAyMDI2KSBUaiBUKiAoVE9UQUwgVVNEIDMxMi40MCkgVGogVCogRVQKZW5kc3RyZWFtCmVuZG9i
+ago1IDAgb2JqCjw8IC9UeXBlIC9Gb250IC9TdWJ0eXBlIC9UeXBlMSAvQmFzZUZvbnQgL0hlbHZl
+dGljYSA+PgplbmRvYmoKeHJlZgowIDYKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDA5IDAw
+MDAwIG4gCjAwMDAwMDAwNTggMDAwMDAgbiAKMDAwMDAwMDExNSAwMDAwMCBuIAowMDAwMDAwMjQx
+IDAwMDAwIG4gCjAwMDAwMDA1MTUgMDAwMDAgbiAKdHJhaWxlcgo8PCAvU2l6ZSA2IC9Sb290IDEg
+MCBSID4+CnN0YXJ0eHJlZgo1ODUKJSVFT0YK
+
+--===============3220697951961927472==--

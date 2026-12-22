@@ -1,0 +1,8 @@
+# The smallest useful config: one Gmail account.
+# Copy to ~/.receipts-mailboxes.yaml, then set RECEIPTS_GMAIL_PASSWORD to a Gmail app password.
+mailboxes:
+  - label: personal
+    type: imap
+    host: imap.gmail.com
+    user: you@gmail.com
+    password_env: RECEIPTS_GMAIL_PASSWORD

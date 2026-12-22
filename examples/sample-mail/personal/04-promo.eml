@@ -1,0 +1,26 @@
+Message-ID: <promo-77@news.example-air.example>
+Date: Tue, 05 May 2026 08:00:00 -0500
+From: Example Airlines <deals@news.example-air.example>
+To: Alex Example <alex@example.com>
+Subject: Weekend deal: 20% off summer fares
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============3069884885642901956=="
+
+--===============3069884885642901956==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+This is a sample email. View it as HTML.
+
+--===============3069884885642901956==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body style=3D'font-family:sans-serif'><h2>Deals</h2><p>Sample data for=
+ receipts-to-expense-report. Not a real receipt.</p><table><tr><td>Summer far=
+es</td><td style=3D'text-align:right'>from 49.00</td></tr></table><p><b>Total=
+: $0.00</b></p></body></html>
+
+--===============3069884885642901956==--

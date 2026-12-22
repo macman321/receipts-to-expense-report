@@ -1,0 +1,27 @@
+Message-ID: <diner-a@pos.example-pay.example>
+Date: Mon, 04 May 2026 21:05:00 -0500
+From: Sample Diner <receipts@sample-diner.example>
+To: Alex Example <alex@example.com>
+Subject: Your receipt from Sample Diner
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============7744785680814584273=="
+
+--===============7744785680814584273==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+This is a sample email. View it as HTML.
+
+--===============7744785680814584273==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body style=3D'font-family:sans-serif'><h2>Sample Diner</h2><p>Sample d=
+ata for receipts-to-expense-report. Not a real receipt.</p><table><tr><td>Din=
+ner</td><td style=3D'text-align:right'>23.10</td></tr><tr><td>Tip</td><td sty=
+le=3D'text-align:right'>4.00</td></tr></table><p><b>Total: $27.10</b></p></bo=
+dy></html>
+
+--===============7744785680814584273==--

@@ -1,0 +1,27 @@
+Message-ID: <ride-0001@mail.example-rides.example>
+Date: Mon, 04 May 2026 18:40:00 -0500
+From: Example Rides <receipts@mail.example-rides.example>
+To: Alex Example <alex.example@example.org>
+Subject: Your trip receipt for Monday evening
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============1919975819546581142=="
+
+--===============1919975819546581142==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+This is a sample email. View it as HTML.
+
+--===============1919975819546581142==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body style=3D'font-family:sans-serif'><h2>Thanks for riding</h2><p>Sam=
+ple data for receipts-to-expense-report. Not a real receipt.</p><table><tr><t=
+d>Airport to Sample Hotel</td><td style=3D'text-align:right'>34.25</td></tr><=
+tr><td>Tip</td><td style=3D'text-align:right'>4.50</td></tr></table><p><b>Tot=
+al: $38.75</b></p></body></html>
+
+--===============1919975819546581142==--

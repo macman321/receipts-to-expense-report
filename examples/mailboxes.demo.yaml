@@ -1,0 +1,19 @@
+# Demo config: three "mailboxes" that are local folders of fictional sample data, so you can try the
+# search with no accounts and no passwords. Paths are relative to this file. From the repository root:
+#
+#   python3 scripts/find_receipts.py --mailboxes examples/mailboxes.demo.yaml \
+#       --start 2026-05-04 --end 2026-05-06 --out /tmp/r2er-demo
+#
+# A real config looks the same but with type: imap / graph entries. See templates/mailboxes.example.yaml.
+mailboxes:
+  - label: personal
+    type: folder
+    path: sample-mail/personal
+
+  - label: work
+    type: folder
+    path: sample-mail/work
+
+  - label: phone
+    type: folder
+    path: sample-receipts

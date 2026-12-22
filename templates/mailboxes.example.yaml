@@ -1,0 +1,72 @@
+# receipts-to-expense-report: mailboxes file
+#
+# Copy to ~/.receipts-mailboxes.yaml and edit. List as many mailboxes as you like, of any mix of types.
+# All of them are searched in one run, the same receipt found twice is kept once, and every receipt is
+# tagged with the label of the mailbox (or mailboxes) it came from.
+#
+# This file holds NO secrets. password_env is the NAME of an environment variable that holds the app
+# password. Set it in your shell, or put it in ~/.receipts-mail.env (chmod 600, see mail.example.env).
+# The script refuses to run if it finds a password, token or secret field in this file.
+#
+# Check it without logging in anywhere:
+#   python3 scripts/find_receipts.py --list-mailboxes
+
+mailboxes:
+  # 1. Gmail (personal or Google Workspace). Needs 2-Step Verification and an app password.
+  #    With no folders listed, Gmail's "All Mail" is found automatically (in any language).
+  - label: personal
+    type: imap
+    host: imap.gmail.com
+    user: you@gmail.com
+    password_env: RECEIPTS_GMAIL_PASSWORD
+
+  # 2. iCloud Mail. Needs an app-specific password from account.apple.com.
+  - label: icloud
+    type: imap
+    host: imap.mail.me.com
+    user: you@icloud.com
+    password_env: RECEIPTS_ICLOUD_PASSWORD
+    folders: ["INBOX", "Archive"]     # optional: which folders to search (default: All Mail, else INBOX)
+
+  # 3. Work or school Microsoft 365 / Outlook, through Microsoft Graph (sign in once in the browser).
+  #    Needs GRAPH_CLIENT_ID in the environment: the id of a free app registration (README explains how).
+  - label: work
+    type: graph
+    tenant: organizations             # organizations = work/school, consumers = Outlook.com/Hotmail, or your tenant id
+    # client_id_env: GRAPH_CLIENT_ID  # optional: read the app id from a differently named variable
+    # token_cache: ~/.receipts-graph-work.json   # optional: where the sign-in is remembered (chmod 600)
+
+  # More examples. Remove the leading "# " to use one.
+  #
+  # - label: yahoo
+  #   type: imap
+  #   host: imap.mail.yahoo.com
+  #   user: you@yahoo.com
+  #   password_env: RECEIPTS_YAHOO_PASSWORD
+  #
+  # - label: fastmail
+  #   type: imap
+  #   host: imap.fastmail.com
+  #   user: you@fastmail.com
+  #   password_env: RECEIPTS_FASTMAIL_PASSWORD
+  #
+  # - label: other-host
+  #   type: imap
+  #   host: mail.example.net
+  #   port: 993                       # default 993 (SSL)
+  #   user: you@example.net
+  #   password_env: RECEIPTS_OTHER_PASSWORD
+  #   enabled: false                  # keep it listed but skip it
+
+  # 4. A local folder: .eml and .mbox exports (Google Takeout, Apple Mail), PDFs, phone photos, .zip files.
+  - label: phone-photos
+    type: folder
+    path: ~/Downloads/trip-receipts
+    # recursive: true                 # default true: look in subfolders too
+    # match: receipts                 # emails: receipts (default) | travel (known travel senders only) | all
+                                      # PDFs and photos are always included
+
+# Optional: extra sender domains to look for, on top of the built-in airline/hotel/ride/food list.
+extra_senders:
+  - myairline.example
+  - mycoffeeshop.example

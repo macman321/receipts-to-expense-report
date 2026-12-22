@@ -1,0 +1,54 @@
+Message-ID: <folio-0003@sample-hotel.example>
+Date: Wed, 06 May 2026 07:30:00 -0500
+From: Sample Hotel Springfield <folio@sample-hotel.example>
+To: Alex Example <alex.example@example.org>
+Subject: Your folio from Sample Hotel Springfield
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============2222081694324391306=="
+
+--===============2222081694324391306==
+Content-Type: multipart/alternative;
+ boundary="===============1536677700961626661=="
+
+--===============1536677700961626661==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+
+This is a sample email. View it as HTML.
+
+--===============1536677700961626661==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<html><body style=3D'font-family:sans-serif'><h2>Sample Hotel Springfield, gu=
+est folio</h2><p>Sample data for receipts-to-expense-report. Not a real recei=
+pt.</p><table><tr><td>Room + tax, 2 nights</td><td style=3D'text-align:right'=
+>289.00</td></tr><tr><td>Breakfast (room charge)</td><td style=3D'text-align:=
+right'>14.50</td></tr></table><p><b>Total: $303.50</b></p></body></html>
+
+--===============1536677700961626661==--
+
+--===============2222081694324391306==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="folio-0003.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2Jq
+CjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2Jq
+CjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCA2MTIg
+NzkyXSAvQ29udGVudHMgNCAwIFIgL1Jlc291cmNlcyA8PCAvRm9udCA8PCAvRjEgNSAwIFIgPj4g
+Pj4gPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAyNjMgPj4Kc3RyZWFtCkJUIC9GMSAxMiBU
+ZiAxNCBUTCA1MCA3NTAgVGQgKFNBTVBMRSBIT1RFTCBTUFJJTkdGSUVMRCAtIEdVRVNUIEZPTElP
+IChTQU1QTEUgREFUQSkpIFRqIFQqIChHdWVzdDogQUxFWCBFWEFNUExFICBGb2xpbyBGT0xJTy0w
+MDAzKSBUaiBUKiAoMDUvMDQgUm9vbSAxMjkuMDAgIFRheCAxNS41MCkgVGogVCogKDA1LzA1IFJv
+b20gMTI5LjAwICBUYXggMTUuNTApIFRqIFQqICgwNS8wNSBCcmVha2Zhc3QgMTQuNTApIFRqIFQq
+IChUT1RBTCAzMDMuNTApIFRqIFQqIEVUCmVuZHN0cmVhbQplbmRvYmoKNSAwIG9iago8PCAvVHlw
+ZSAvRm9udCAvU3VidHlwZSAvVHlwZTEgL0Jhc2VGb250IC9IZWx2ZXRpY2EgPj4KZW5kb2JqCnhy
+ZWYKMCA2CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4
+IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAgbiAKMDAwMDAwMDI0MSAwMDAwMCBuIAowMDAwMDAw
+NTU1IDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNiAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYK
+NjI1CiUlRU9GCg==
+
+--===============2222081694324391306==--
