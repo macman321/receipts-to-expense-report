@@ -1,6 +1,6 @@
 ---
 name: receipts-to-expense-report
-description: Receipts zip/photos or a trip mentioned and you need an expense report: search every inbox, read receipts, ask gaps, build a CSV claim. Never submits.
+description: "Receipts zip/photos or a trip mentioned and you need an expense report: search every inbox, read receipts, ask gaps, build a CSV claim. Never submits."
 ---
 
 # Receipts to expense report

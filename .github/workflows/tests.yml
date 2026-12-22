@@ -19,23 +19,22 @@ jobs:
           - python: "3.13"
             yaml: "pyyaml"
     name: python ${{ matrix.python }} (${{ matrix.yaml }} YAML)
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+      WITH: ${{ matrix.yaml == 'pyyaml' && '--with pytest --with pyyaml' || '--with pytest' }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: ${{ matrix.python }}
-      - name: Install pytest
-        run: python -m pip install --quiet pytest
-      - name: Install PyYAML
-        if: matrix.yaml == 'pyyaml'
-        run: python -m pip install --quiet pyyaml
+      - uses: actions/checkout@v7
+      # uv supplies any Python version, including 3.9, which the newest runner images no longer ship
+      - uses: astral-sh/setup-uv@v10
+      - name: Python version
+        run: uv run --no-project python --version
       - name: Compile
-        run: python -m py_compile scripts/*.py
+        run: uv run --no-project python -m py_compile scripts/find_receipts.py scripts/build_claim.py
       - name: Tests
-        run: python -m pytest -q
+        run: uv run --no-project $WITH python -m pytest -q
       - name: Demo (three sample mailboxes, no accounts)
         run: |
-          python scripts/find_receipts.py --mailboxes examples/mailboxes.demo.yaml \
+          uv run --no-project python scripts/find_receipts.py --mailboxes examples/mailboxes.demo.yaml \
             --start 2026-05-04 --end 2026-05-06 --out "$RUNNER_TEMP/demo"
-          python scripts/build_claim.py templates/claim.example.json \
+          uv run --no-project python scripts/build_claim.py templates/claim.example.json \
             --categories templates/categories.example.json --out "$RUNNER_TEMP/claim" --no-file-check

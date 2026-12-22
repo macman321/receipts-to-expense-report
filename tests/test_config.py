@@ -148,3 +148,14 @@ def test_only_unknown_label_is_an_error(tmp_path, monkeypatch, capsys):
     demo = os.path.join(ROOT, "examples", "mailboxes.demo.yaml")
     assert fr.main(["--mailboxes", demo, "--only", "nope", "--list-mailboxes"]) == 2
     assert "no mailbox labelled nope" in capsys.readouterr().err
+
+
+def test_skill_frontmatter_is_valid_yaml():
+    """skills.sh and agents parse the SKILL.md header as YAML: a bare ': ' in the description breaks install."""
+    text = open(os.path.join(ROOT, "SKILL.md"), encoding="utf-8").read()
+    assert text.startswith("---\n")
+    front = fr.parse_simple_yaml(text.split("---\n")[1])
+    assert front["name"] == "receipts-to-expense-report"
+    assert "expense report" in front["description"] and len(front["description"]) <= 200
+    yaml = pytest.importorskip("yaml")
+    assert yaml.safe_load(text.split("---\n")[1]) == front
