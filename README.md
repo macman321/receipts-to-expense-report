@@ -47,22 +47,18 @@ dependencies.
   Receipts stay on your machine.
 
 ```mermaid
-flowchart LR
-    T["You: 'Springfield trip,<br/>May 4-6'"] --> A["Agent reads<br/>SKILL.md"]
-    subgraph S["find_receipts.py (read-only)"]
-        direction TB
-        G["Gmail / iCloud / Yahoo<br/>any IMAP"]
-        M["Microsoft 365<br/>via Graph"]
-        F["Folders: .eml .mbox<br/>PDFs, photos, .zip"]
+flowchart TB
+    T(["You: 'Springfield trip, May 4-6' (or a zip, or photos)"]) --> F
+    subgraph F ["find_receipts.py · read-only · all mailboxes in one run"]
+        direction LR
+        G["Gmail · iCloud · Yahoo<br/>Fastmail · any IMAP"] ~~~ M["Microsoft 365<br/>via Graph"] ~~~ L["Folders: .eml .mbox<br/>PDFs · photos · .zip"]
     end
-    A --> S
-    S --> D["Merge duplicates<br/>tag mailboxes"]
-    D --> R["Agent reads every receipt<br/>final fares, folio split"]
-    R --> Q{"Table + questions<br/>you say OK?"}
+    F --> D["One copy of each receipt,<br/>tagged with its mailboxes"]
+    D --> R["Agent reads every receipt:<br/>final fares, folio split, meals, parking"]
+    R --> Q{"Table, total, questions.<br/>You say OK?"}
     Q -- corrections --> R
-    Q -- OK --> B["build_claim.py"]
-    B --> C["claim.csv + summary.md"]
-    C --> U["You import it and<br/>press submit yourself"]
+    Q -- OK --> B["build_claim.py → claim.csv + summary.md"]
+    B --> U(["You import it and press submit yourself"])
 ```
 
 ## Quick start
@@ -100,7 +96,8 @@ The repository ships fictional sample mail for three "mailboxes": a personal inb
 folder of phone photos with a zip. Some receipts are in two places on purpose.
 
 ```sh
-git clone https://github.com/macman321/receipts-to-expense-report && cd receipts-to-expense-report
+git clone https://github.com/macman321/receipts-to-expense-report
+cd receipts-to-expense-report
 python3 scripts/find_receipts.py --mailboxes examples/mailboxes.demo.yaml \
     --start 2026-05-04 --end 2026-05-06 --out /tmp/r2er-demo
 ```
@@ -114,23 +111,23 @@ email ignored.
 
 | date | kind | amount | mailbox(es) | from | why it was merged |
 | --- | --- | ---: | --- | --- | --- |
-| 2026-03-28 | airfare | 312.40 | personal | Example Airlines | booked before the trip, kept because it is a flight |
-| 2026-05-04 | ground | 38.75 | personal, work | Example Rides | same Message-ID in both inboxes |
-| 2026-05-04 | meal | 27.10 | personal, work | Sample Diner | same merchant, date and amount |
-| 2026-05-06 | hotel | 303.50 | work, phone | Sample Hotel Springfield | folio PDF identical to the one in the zip |
-| 2026-05-06 | ground | ? | phone | `parking-2026-05-06.png` | photo; the agent reads the amount |
+| 2026‑03‑28 | airfare | 312.40 | personal | Example Airlines | booked before the trip, kept because it is a flight |
+| 2026‑05‑04 | ground | 38.75 | personal, work | Example Rides | same Message-ID in both inboxes |
+| 2026‑05‑04 | meal | 27.10 | personal, work | Sample Diner | same merchant, date and amount |
+| 2026‑05‑06 | hotel | 303.50 | work, phone | Sample Hotel Springfield | folio PDF identical to the one in the zip |
+| 2026‑05‑06 | ground | ? | phone | parking photo | photo; the agent reads the amount |
 
 **2. The claim** the agent proposes after reading the receipts, and builds after your OK
 (`templates/claim.example.json` → `build_claim.py`):
 
 | # | Date | Category | Merchant | Description | Amount |
 | ---: | --- | --- | --- | --- | ---: |
-| 1 | 2026-05-04 | Air Fare | Example Airlines | Round trip ORD-SPI, final ticket total | 312.40 |
-| 2 | 2026-05-04 | Ground Transportation | Example Rides | Airport to hotel | 38.75 |
-| 3 | 2026-05-04 | Meals | Sample Diner | Dinner (traveler only) | 27.10 |
-| 4 | 2026-05-06 | Lodging | Sample Hotel | 2 nights room + room tax (food split out) | 289.00 |
-| 5 | 2026-05-06 | Meals | Sample Hotel | Breakfast charged to room (from folio) | 14.50 |
-| 6 | 2026-05-06 | Ground Transportation | Sample Airport Parking | Parking, 3 days | 54.00 |
+| 1 | 2026‑05‑04 | Air Fare | Example Airlines | Round trip ORD-SPI, final ticket total | 312.40 |
+| 2 | 2026‑05‑04 | Ground Transportation | Example Rides | Airport to hotel | 38.75 |
+| 3 | 2026‑05‑04 | Meals | Sample Diner | Dinner (traveler only) | 27.10 |
+| 4 | 2026‑05‑06 | Lodging | Sample Hotel | 2 nights room + room tax (food split out) | 289.00 |
+| 5 | 2026‑05‑06 | Meals | Sample Hotel | Breakfast charged to room (from folio) | 14.50 |
+| 6 | 2026‑05‑06 | Ground Transportation | Sample Airport Parking | Parking, 3 days | 54.00 |
 | | | | | **Total USD** | **735.75** |
 
 Note line 4 and 5: the folio total was 303.50, and the agent split the breakfast out as a meal.
