@@ -47,15 +47,16 @@ dependencies.
   Receipts stay on your machine.
 
 ```mermaid
+%%{init: {"flowchart": {"wrappingWidth": 320, "nodeSpacing": 28, "rankSpacing": 34}}}%%
 flowchart TB
-    T(["You: 'Springfield trip, May 4-6' (or a zip, or photos)"]) --> F
-    subgraph F ["find_receipts.py · read-only · all mailboxes in one run"]
+    T(["You: 'Springfield trip, May 4-6' · or a zip · or photos"]) --> F
+    subgraph F ["find_receipts.py · read-only · every mailbox in one run"]
         direction LR
-        G["Gmail · iCloud · Yahoo<br/>Fastmail · any IMAP"] ~~~ M["Microsoft 365<br/>via Graph"] ~~~ L["Folders: .eml .mbox<br/>PDFs · photos · .zip"]
+        G["Gmail · iCloud · Yahoo · any IMAP"] ~~~ M["Microsoft 365 (Graph)"] ~~~ L["Folders: .eml .mbox PDF photos .zip"]
     end
-    F --> D["One copy of each receipt,<br/>tagged with its mailboxes"]
-    D --> R["Agent reads every receipt:<br/>final fares, folio split, meals, parking"]
-    R --> Q{"Table, total, questions.<br/>You say OK?"}
+    F --> D["One copy per receipt, tagged with its mailboxes"]
+    D --> R["Agent reads every receipt: final fares, folio split"]
+    R --> Q{"Table + questions. OK?"}
     Q -- corrections --> R
     Q -- OK --> B["build_claim.py → claim.csv + summary.md"]
     B --> U(["You import it and press submit yourself"])
